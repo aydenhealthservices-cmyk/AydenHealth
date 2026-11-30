@@ -18,7 +18,6 @@ import smoothiesPhoto from "@/assets/ayden-smoothies-photo.jpg";
 import detoxPoster from "@/assets/ayden-detox-poster.jpg";
 import herbsPhoto from "@/assets/ayden-mixed-herbs-flyer.jpg";
 import { MemberActionLink } from "@/components/member-action-link";
-import { PatientReviews } from "@/components/patient-reviews";
 
 const productImages = {
   ulcer: ulcerPhoto,
@@ -279,8 +278,6 @@ function Index() {
             </figure>
           </div>
         </section>
-
-        <PatientReviews />
 
         {/* ── Visit us teaser ──────────────────────────────── */}
         <section className="bg-forest-deep text-forest-foreground">

@@ -130,7 +130,7 @@ function ServicesPage() {
         <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 md:py-20">
           <h2 className="font-display text-4xl text-foreground">Ready when you are</h2>
           <p className="mt-3 text-muted-foreground">
-            Walk in during opening hours, or book ahead online — whichever is easier for you.
+            Walk in during opening hours, or contact us by phone or WhatsApp to plan your visit.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <MemberActionLink

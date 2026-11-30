@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { AuthPage } from "@/components/auth-pages";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/update-password")({
-  component: () => <AuthPage kind="update" />,
+  beforeLoad: () => {
+    throw redirect({ to: "/" });
+  },
 });

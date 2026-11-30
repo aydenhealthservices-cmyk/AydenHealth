@@ -80,9 +80,9 @@ export const services = [
     slug: "online-consultation",
     title: "Online Consultation",
     icon: "video",
-    summary: "Book with us through the website or WhatsApp.",
+    summary: "Arrange a consultation through WhatsApp.",
     detail:
-      "You don't have to travel to ask a question. Book a consultation online through this website or our WhatsApp contact, and we will attend to you.",
+      "You don't have to travel to ask a question. Contact us through WhatsApp to arrange a consultation, and we will attend to you.",
   },
   {
     slug: "ionic-detox",

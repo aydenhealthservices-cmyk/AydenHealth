@@ -40,7 +40,7 @@ export const Route = createFileRoute("/contact")({
 // linked; otherwise falls back to a plain location card with a map link.
 function ClinicMap() {
   const [supportsManagedMap, setSupportsManagedMap] = useState(false);
-  const browserKey = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"] as
+  const browserKey = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY as
     string | undefined;
 
   useEffect(() => {
@@ -99,8 +99,8 @@ function ContactPage() {
               We're easy to find in Bwari
             </h1>
             <p className="mt-4 max-w-xl text-base opacity-85">
-              Walk in during opening hours, call or WhatsApp ahead, or book online — we look forward
-              to receiving you.
+              Walk in during opening hours, or call or WhatsApp ahead — we look forward to receiving
+              you.
             </p>
           </div>
         </section>
@@ -150,6 +150,15 @@ function ContactPage() {
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   <li>
+                    <a
+                      href={`tel:${clinic.phoneIntl}`}
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {clinic.phoneDisplay}
+                    </a>
+                    <span className="text-muted-foreground"> · Phone</span>
+                  </li>
+                  <li>
                     <MemberActionLink
                       href={whatsappUrlFor(
                         "Hello Ayden Health Services! I am planning a visit to your clinic and would like to check: ",
@@ -158,9 +167,8 @@ function ContactPage() {
                       rel="noreferrer"
                       className="font-medium text-primary hover:underline"
                     >
-                      {clinic.phoneDisplay}
+                      WhatsApp us
                     </MemberActionLink>
-                    <span className="text-muted-foreground"> · Phone &amp; WhatsApp</span>
                   </li>
                   <li>
                     <a

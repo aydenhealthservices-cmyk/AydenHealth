@@ -64,14 +64,22 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-harvest" aria-hidden />
-              <MemberActionLink
-                href={whatsappUrlFor("Hello Ayden Health Services! I am reaching out regarding: ")}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:underline"
-              >
-                {clinic.phoneDisplay} <span className="opacity-70">(Call &amp; WhatsApp)</span>
-              </MemberActionLink>
+              <span>
+                <a href={`tel:${clinic.phoneIntl}`} className="hover:underline">
+                  {clinic.phoneDisplay}
+                </a>
+                <span className="opacity-70"> · </span>
+                <MemberActionLink
+                  href={whatsappUrlFor(
+                    "Hello Ayden Health Services! I am reaching out regarding: ",
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  WhatsApp
+                </MemberActionLink>
+              </span>
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-harvest" aria-hidden />

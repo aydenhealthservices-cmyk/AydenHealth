@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { clinic } from "@/lib/clinic";
-import { AuthProvider } from "@/contexts/auth-context";
 
 function NotFoundComponent() {
   return (
@@ -133,7 +132,7 @@ export function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        {children}
         <Scripts />
       </body>
     </html>

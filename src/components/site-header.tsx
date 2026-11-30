@@ -1,11 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Leaf, Menu, X } from "lucide-react";
 import { clinic, whatsappUrlFor } from "@/lib/clinic";
 import logoAsset from "@/assets/ayden-logo.jpg";
 import { MemberActionLink } from "@/components/member-action-link";
-import { useAuth } from "@/contexts/use-auth";
-import { supabase } from "@/integrations/supabase/client";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -16,41 +14,11 @@ const navLinks = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { user } = useAuth();
-  const userId = user?.id;
   const close = () => setOpen(false);
   const consultationUrl = whatsappUrlFor(
     "Hello Ayden Health Services! I would like to book a consultation regarding: ",
   );
-
-  useEffect(() => {
-    let active = true;
-    setIsAdmin(false);
-    if (!userId)
-      return () => {
-        active = false;
-      };
-
-    void Promise.resolve(supabase.rpc("has_role", { _user_id: userId, _role: "admin" }))
-      .then(({ data, error }) => {
-        if (!active) return;
-        if (error) {
-          console.error("Failed to verify administrator navigation access.", error);
-          return;
-        }
-        setIsAdmin(data === true);
-      })
-      .catch((error: unknown) => {
-        if (!active) return;
-        console.error("Failed to verify administrator navigation access.", error);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [userId]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-primary/15 bg-background/95 backdrop-blur">
@@ -96,19 +64,6 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          {isAdmin && (
-            <Link
-              to="/admin"
-              className={
-                "rounded-full px-4 py-2 text-sm font-medium transition-colors " +
-                (pathname === "/admin"
-                  ? "bg-secondary text-primary"
-                  : "text-foreground/80 hover:bg-secondary/60 hover:text-primary")
-              }
-            >
-              Admin
-            </Link>
-          )}
           <MemberActionLink
             href={consultationUrl}
             target="_blank"
@@ -117,30 +72,6 @@ export function SiteHeader() {
           >
             Book a Consultation
           </MemberActionLink>
-          {user ? (
-            <>
-              <Link
-                to="/account"
-                className="ml-1 rounded-full px-4 py-2 text-sm font-medium text-foreground hover:bg-secondary"
-              >
-                My account
-              </Link>
-              <button
-                type="button"
-                onClick={() => void supabase.auth.signOut()}
-                className="rounded-full px-4 py-2 text-sm font-medium text-foreground hover:bg-secondary"
-              >
-                Sign out
-              </button>
-            </>
-          ) : (
-            <Link
-              to="/login"
-              className="ml-1 rounded-full px-4 py-2 text-sm font-medium text-foreground hover:bg-secondary"
-            >
-              Sign in
-            </Link>
-          )}
         </nav>
 
         <button
@@ -169,15 +100,6 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          {isAdmin && (
-            <Link
-              to="/admin"
-              onClick={close}
-              className="block rounded-xl px-4 py-3 text-base font-medium text-foreground hover:bg-secondary"
-            >
-              Admin
-            </Link>
-          )}
           <MemberActionLink
             href={consultationUrl}
             target="_blank"
@@ -186,35 +108,6 @@ export function SiteHeader() {
           >
             Book a Consultation
           </MemberActionLink>
-          {user ? (
-            <>
-              <Link
-                to="/account"
-                onClick={close}
-                className="mt-2 block rounded-xl px-4 py-3 text-center text-base font-medium text-foreground hover:bg-secondary"
-              >
-                My account
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  close();
-                  void supabase.auth.signOut();
-                }}
-                className="mt-1 block w-full rounded-xl px-4 py-3 text-center text-base font-medium text-foreground hover:bg-secondary"
-              >
-                Sign out
-              </button>
-            </>
-          ) : (
-            <Link
-              to="/login"
-              onClick={close}
-              className="mt-2 block rounded-xl px-4 py-3 text-center text-base font-medium text-foreground hover:bg-secondary"
-            >
-              Sign in / Register
-            </Link>
-          )}
         </nav>
       )}
     </header>

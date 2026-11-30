@@ -1,0 +1,3 @@
+interface ImportMetaEnv {
+  readonly VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY?: string;
+}
