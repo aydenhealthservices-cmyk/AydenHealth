@@ -291,12 +291,7 @@ function Index() {
               </p>
               <h2 className="mt-3 font-display text-4xl">{clinic.addressLine}</h2>
               <p className="mt-3 text-sm opacity-85">{clinic.addressDetail}</p>
-              <p className="mt-4 max-w-md text-sm opacity-85">
-                Just after NIPCO Filling Station on the way to Law School Bwari, past the four
-                network masts, right onto Bwari One Road, past Nova Studio and second right into
-                Rabo Crescent — House 5B, third house on the left, with the milk-coloured roof and
-                gate.
-              </p>
+              <p className="mt-4 max-w-md text-sm opacity-85">{clinic.howToLocate.join(" ")}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={clinic.directionsUrl}

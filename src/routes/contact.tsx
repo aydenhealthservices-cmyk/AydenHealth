@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Find Ayden Health Services: House 5B, Rabo Crescent, Bwari One, Abuja — beside Residences Hotel, off Law School Road. Open Mondays to Saturdays 9AM–6PM. Call or WhatsApp 0703 835 4743.",
+          "Find Ayden Health Services: House 5B, Rabo Crescent, Bwari One, Bwari, Abuja — beside Residences Hotel, off Law School Road. Open Mondays to Saturdays 9AM–6PM. Call or WhatsApp 0703 835 4743.",
       },
       {
         property: "og:title",
